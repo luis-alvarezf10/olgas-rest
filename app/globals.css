@@ -3,19 +3,106 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: clip;
+  background: #17392c;
+  scrollbar-color: #2f5747 #102a20;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #17392c;
+  color: #efe5d3;
+  overflow-x: clip;
+}
+
+/* Cormorant usa números antiguos por defecto; precios y teléfonos se leen mejor alineados */
+.font-serif {
+  font-variant-numeric: lining-nums;
+}
+
+::selection {
+  background: #efe5d3;
+  color: #17392c;
+}
+
+:focus-visible {
+  outline: 1.5px solid #efe5d3;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+a {
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 font-sans text-sm font-medium tracking-wide;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-solid {
+  @apply btn bg-cream text-forest hover:bg-cream-deep;
+}
+.btn-line {
+  @apply btn border border-cream/50 text-cream hover:border-cream hover:bg-cream/5;
+}
+.btn-dark {
+  @apply btn bg-forest text-cream hover:bg-forest-soft;
+}
+
+.chip {
+  @apply rounded-full border border-forest/25 px-3.5 py-1.5 text-[13px] text-forest;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+@media (hover: hover) {
+  .chip:hover:not(:disabled) {
+    @apply border-forest/60;
+  }
+}
+.chip[aria-pressed="true"] {
+  @apply border-forest bg-forest text-cream;
+}
+
+/* Revelado único del hero */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+  }
+}
+.rise {
+  animation: rise 900ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation: fade 400ms ease both;
+  }
+  .animate-marquee,
+  .animate-steam {
+    animation: none;
+  }
+  .animate-steam {
+    opacity: 0.25;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }

@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# herramientas locales (skills instaladas con `npx skills add`, ver skills-lock.json)
+/.agents/
+/.claude/skills/
+/.claude/settings.local.json
