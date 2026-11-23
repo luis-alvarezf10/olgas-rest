@@ -8,7 +8,7 @@ import { whatsappLink } from "@/data/menu";
 const reviews = [
   { quote: "La masa tiene ese borde inflado y tostado que solo da el horno de leña. Volvimos la semana siguiente.", name: "Mariana R.", note: "Cena de aniversario" },
   { quote: "Pedimos la de Olga y una Diavola para compartir. Atención cálida, sin prisas, como en casa.", name: "Jorge L.", note: "Comida familiar" },
-  { quote: "Armé mi pizza desde la página y estaba lista cuando llegué. La mejor margarita de la colonia.", name: "Sofía T.", note: "Pedido para llevar" },
+  { quote: "Armé mi pizza desde la página y estaba lista cuando llegué. La mejor margarita de Lechería.", name: "Sofía T.", note: "Pedido para llevar" },
 ];
 
 const faqs = [

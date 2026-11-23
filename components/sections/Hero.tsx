@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { whatsappLink } from "@/data/menu";
+import { ADDRESS_SHORT, PHONE, whatsappLink } from "@/data/menu";
 import { Icon } from "@/components/ui/Bits";
 import { Nav, Star, WhatsAppGlyph } from "@/components/ui/Nav";
 
@@ -159,8 +159,8 @@ export default function Hero() {
           {(
             [
               ["clock", "Horario", "Todos los días · 12:00 – 23:00"],
-              ["pin", "Dirección", "Av. del Bosque 142, Col. Italia"],
-              ["phone", "Teléfono", "Reservaciones +52 55 0000 0000"],
+              ["pin", "Dirección", ADDRESS_SHORT],
+              ["phone", "Teléfono", `Reservaciones ${PHONE}`],
             ] as const
           ).map(([icon, label, value], i) => (
             <div key={label} className={`flex items-center gap-3 sm:justify-center ${i > 0 ? "sm:border-l sm:border-cream/15" : ""}`}>

@@ -143,3 +143,36 @@ a {
   font-family: var(--font-display);
   font-weight: 400;
 }
+
+/* Ingredientes de "Arma la tuya": caen desde arriba y se asientan sobre la pizza */
+.pizza-piece {
+  transform: translate(-50%, -50%);
+  animation: piece-drop 520ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes piece-drop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-60px) scale(1.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pizza-piece {
+    animation: fade 200ms ease both;
+  }
+}
+
+/* Cambio de paso en "Arma la tuya" */
+.step-in {
+  animation: step-in 320ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-in {
+    animation: fade 200ms ease both;
+  }
+}

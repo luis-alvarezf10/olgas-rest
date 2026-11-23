@@ -1,5 +1,8 @@
-export const WHATSAPP_NUMBER = "5215500000000"; // placeholder: reemplazar con el número real de Olga's
-export const PHONE = "+52 55 0000 0000";
+// Contacto y ubicación de Olga's (Lechería, Venezuela)
+export const WHATSAPP_NUMBER = "584248260799";
+export const PHONE = "+58 424 826 0799";
+export const ADDRESS_SHORT = "Calle Pobre Negro, Lechería";
+export const ADDRESS_FULL = "Calle Pobre Negro, Lechería, Anzoátegui, Venezuela";
 
 // Ubicación (Google Maps). Embed y destino para "Cómo llegar" apuntan al mismo punto.
 export const MAP_EMBED =
@@ -160,20 +163,24 @@ export const menu: MenuItem[] = [
 ];
 
 /* ---------- Arma tu pizza ---------- */
+// Precios de muestra: confirmar con el restaurante
 
-export const BASE_PRICE = 129;
+export const tamanos = [
+  { id: "personal", label: "Personal", detail: "25 cm · para 1", base: 109, scale: 0.8 },
+  { id: "mediana", label: "Mediana", detail: "30 cm · para 2", base: 129, scale: 0.9 },
+  { id: "familiar", label: "Familiar", detail: "40 cm · para 3 o 4", base: 189, scale: 1 },
+] as const;
 
 export const masas = [
-  { id: "clasica", label: "Clásica", price: 0, color: "#E2A960" },
-  { id: "integral", label: "Integral", price: 0, color: "#A8713B" },
-  { id: "sin-gluten", label: "Sin gluten", price: 30, color: "#EBCB8E" },
+  { id: "clasica", label: "Clásica", detail: "Napolitana, borde inflado y tostado", price: 0, color: "#E2A960" },
+  { id: "integral", label: "Integral", detail: "Harina integral, más rústica", price: 0, color: "#A8713B" },
+  { id: "sin-gluten", label: "Sin gluten", detail: "Masa ligera, apta para celíacos", price: 30, color: "#EBCB8E" },
 ] as const;
 
 export const salsas = [
-  { id: "tradicional", label: "Tradicional", color: "#C2341F" },
-  { id: "pesto", label: "Pesto", color: "#4E7A35" },
-  { id: "blanca", label: "Blanca", color: "#EFE2C2" },
-  { id: "picante", label: "Picante", color: "#931B0C" },
+  { id: "tradicional", label: "Tradicional", detail: "Tomate San Marzano", color: "#C2341F" },
+  { id: "pesto", label: "Pesto", detail: "Albahaca, piñón y parmesano", color: "#4E7A35" },
+  { id: "blanca", label: "Blanca", detail: "Crema de ajo, sin tomate", color: "#EFE2C2" },
 ] as const;
 
 export type ToppingId =
@@ -186,15 +193,15 @@ export type ToppingId =
   | "extra-queso"
   | "albahaca";
 
-export const toppings: { id: ToppingId; label: string; price: number }[] = [
-  { id: "pepperoni", label: "Pepperoni", price: 35 },
-  { id: "jamon", label: "Jamón", price: 30 },
-  { id: "champinones", label: "Champiñones", price: 25 },
-  { id: "pimiento", label: "Pimiento", price: 20 },
-  { id: "aceitunas", label: "Aceitunas", price: 15 },
-  { id: "cebolla", label: "Cebolla", price: 15 },
-  { id: "extra-queso", label: "Extra queso", price: 30 },
-  { id: "albahaca", label: "Albahaca", price: 0 },
+export const toppings: { id: ToppingId; label: string; price: number; img: string }[] = [
+  { id: "pepperoni", label: "Pepperoni", price: 35, img: "/arma/pepperoni.webp" },
+  { id: "jamon", label: "Jamón", price: 30, img: "/arma/jamon.webp" },
+  { id: "champinones", label: "Champiñones", price: 25, img: "/arma/champinon.webp" },
+  { id: "pimiento", label: "Pimiento", price: 20, img: "/arma/pimiento.webp" },
+  { id: "aceitunas", label: "Aceitunas", price: 15, img: "/arma/aceituna.webp" },
+  { id: "cebolla", label: "Cebolla", price: 15, img: "/arma/cebolla.webp" },
+  { id: "extra-queso", label: "Extra queso", price: 30, img: "/arma/queso.webp" },
+  { id: "albahaca", label: "Albahaca", price: 0, img: "/arma/albahaca.webp" },
 ];
 
 export const MAX_TOPPINGS = 5;

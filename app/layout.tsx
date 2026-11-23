@@ -51,10 +51,12 @@ const jsonLd = {
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Av. del Bosque 142, Col. Italia",
-    addressLocality: "Ciudad de México",
-    addressCountry: "MX",
+    streetAddress: "Calle Pobre Negro",
+    addressLocality: "Lechería",
+    addressRegion: "Anzoátegui",
+    addressCountry: "VE",
   },
+  telephone: "+584248260799",
   openingHours: "Mo-Su 12:00-23:00",
 };
 

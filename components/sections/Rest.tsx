@@ -3,12 +3,13 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Bits";
-import { MAP_DIRECTIONS, MAP_EMBED, PHONE, whatsappLink } from "@/data/menu";
+import { ADDRESS_FULL, MAP_DIRECTIONS, MAP_EMBED, PHONE, whatsappLink } from "@/data/menu";
 
 function useOpenNow() {
   const [open, setOpen] = useState<boolean | null>(null);
   useEffect(() => {
-    const h = new Date().getHours();
+    // Hora local de Lechería (America/Caracas), sin importar desde dónde se visite
+    const h = Number(new Intl.DateTimeFormat("en-US", { hour: "numeric", hour12: false, timeZone: "America/Caracas" }).format(new Date())) % 24;
     setOpen(h >= 12 && h < 23);
   }, []);
   return open;
@@ -30,7 +31,7 @@ export function Visit() {
 
           <dl className="mt-10 divide-y divide-forest-line border-y border-forest-line">
             {[
-              ["Dirección", "Av. del Bosque 142, Col. Italia, Ciudad de México"],
+              ["Dirección", ADDRESS_FULL],
               ["Horario", "Lunes a domingo, de 12:00 a 23:00"],
               ["Reservaciones", PHONE],
             ].map(([k, v]) => (
