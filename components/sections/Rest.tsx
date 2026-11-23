@@ -5,39 +5,6 @@ import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/Bits";
 import { MAP_DIRECTIONS, MAP_EMBED, PHONE, whatsappLink } from "@/data/menu";
 
-export function Story() {
-  return (
-    <section id="historia" className="mx-auto max-w-7xl scroll-mt-6 px-5 py-28 md:px-10 md:py-36">
-      <div className="grid items-center gap-14 lg:grid-cols-[0.8fr_1fr] lg:gap-24">
-        {/* Marco para la fotografía de Olga (pendiente de producir) */}
-        <figure className="mx-auto w-full max-w-[420px]">
-          <div className="grid aspect-[4/5] place-items-center rounded-t-full border border-cream/30 bg-forest-soft">
-            <p className="px-10 text-center font-serif text-lg italic text-cream-dim">Fotografía de Olga en su cocina</p>
-          </div>
-          <figcaption className="mt-4 text-center text-sm text-cream-dim">Olga, fundadora</figcaption>
-        </figure>
-
-        <div>
-          <h2 className="text-balance font-display text-6xl leading-[0.9] md:text-[5.5rem]">La historia de Olga</h2>
-          <blockquote className="mt-10 font-serif text-[1.9rem] italic leading-[1.3] text-cream md:text-[2.3rem]">
-            &ldquo;Una buena pizza se hace sin prisa y se comparte con la gente que uno quiere.&rdquo;
-          </blockquote>
-          <div className="mt-8 max-w-[60ch] space-y-4 leading-relaxed text-cream-dim">
-            <p>
-              Olga empezó horneando las recetas de su familia en un pequeño horno de leña, con ingredientes de verdad y
-              mucha paciencia.
-            </p>
-            <p>
-              Hoy Olga&rsquo;s sigue siendo ese lugar: una mesa larga, el olor del horno y la calidez de una casa donde
-              siempre hay lugar para uno más.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function useOpenNow() {
   const [open, setOpen] = useState<boolean | null>(null);
   useEffect(() => {

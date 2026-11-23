@@ -10,7 +10,6 @@ import { Icon } from "@/components/ui/Bits";
 const links = [
   ["La carta", "/menu"],
   ["Arma la tuya", "/#arma"],
-  ["Historia", "/#historia"],
   ["Visítanos", "/#visitanos"],
 ] as const;
 

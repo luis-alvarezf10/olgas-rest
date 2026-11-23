@@ -2,30 +2,6 @@
 
 import { useEffect } from "react";
 
-/* Cinta discreta: serif itálica, giro lento y lineal */
-export function Ribbon() {
-  const items = ["Masa de fermentación lenta", "Horno de leña", "Recetas de familia", "Ingredientes de temporada"];
-  const row = (
-    <div className="flex shrink-0 items-center" aria-hidden>
-      {items.map((t) => (
-        <span key={t} className="flex items-center">
-          <span className="px-8 font-serif text-xl italic text-cream/85 md:text-2xl">{t}</span>
-          <svg width="6" height="6" viewBox="0 0 6 6" className="text-cream/40"><circle cx="3" cy="3" r="3" fill="currentColor" /></svg>
-        </span>
-      ))}
-    </div>
-  );
-  return (
-    <div className="relative overflow-hidden border-y border-forest-line py-5">
-      <p className="sr-only">{items.join(", ")}</p>
-      <div className="flex w-max animate-marquee">
-        {row}
-        {row}
-      </div>
-    </div>
-  );
-}
-
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;

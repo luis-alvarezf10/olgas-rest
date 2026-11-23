@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/Bits";
+import OptionWheel from "@/components/ui/OptionWheel";
 
 const StoryScene = dynamic(() => import("@/components/three/StoryScene"), { ssr: false, loading: () => null });
 
@@ -18,7 +19,6 @@ const steps = [
 export default function Process() {
   const section = useRef<HTMLElement>(null);
   const progress = useRef(0);
-  const fill = useRef<HTMLSpanElement>(null);
   const [step, setStep] = useState(0);
   const [visible, setVisible] = useState(false);
 
@@ -34,7 +34,6 @@ export default function Process() {
       const total = r.height - window.innerHeight;
       const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
       progress.current = p;
-      if (fill.current) fill.current.style.transform = `scaleY(${p})`;
       const s = Math.min(steps.length - 1, Math.floor(p * steps.length));
       if (s !== last) {
         last = s;
@@ -52,7 +51,10 @@ export default function Process() {
   const jump = (i: number) => {
     const el = section.current!;
     const total = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: el.offsetTop + total * ((i + 0.5) / steps.length), behavior: "smooth" });
+    const top = el.offsetTop + total * ((i + 0.5) / steps.length);
+    const lenis = (window as unknown as { __lenis?: { scrollTo: (t: number) => void } }).__lenis;
+    if (lenis) lenis.scrollTo(top);
+    else window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
@@ -65,19 +67,19 @@ export default function Process() {
           <StoryScene progress={progress} active={visible} />
         </div>
 
-        {/* Texto de cada etapa */}
-        <div className="absolute inset-x-0 bottom-0 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] md:inset-y-0 md:left-0 md:right-auto md:flex md:w-[38%] md:items-center md:pb-0 md:pl-10 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
-          <div className="relative min-h-[11rem] w-full md:min-h-[16rem]">
+        {/* Texto de cada etapa: abajo en móvil y tablet, a la izquierda en escritorio */}
+        <div className="absolute inset-x-0 bottom-0 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] lg:inset-y-0 lg:left-0 lg:right-auto lg:flex lg:w-[36%] lg:items-center lg:pb-0 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
+          <div className="relative min-h-[11rem] w-full lg:min-h-[16rem]">
             {steps.map((s, i) => (
               <div
                 key={s.label}
                 aria-hidden={i !== step}
-                className={`absolute inset-x-0 bottom-0 md:bottom-auto md:top-0 transition-[opacity,transform,filter] duration-500 ease-out ${
+                className={`absolute inset-x-0 bottom-0 transition-[opacity,transform,filter] duration-500 ease-out lg:bottom-auto lg:top-0 ${
                   i === step ? "translate-y-0 opacity-100 blur-0" : "pointer-events-none translate-y-3 opacity-0 blur-[3px]"
                 }`}
               >
                 <p className="font-serif text-lg italic text-gold">{s.label}</p>
-                <h2 className="mt-2 text-balance font-display text-[2.6rem] leading-[0.95] md:text-[3.6rem]">{s.title}</h2>
+                <h2 className="mt-2 text-balance font-display text-[2.6rem] leading-[0.95] lg:text-[clamp(2.6rem,3.6vw,3.6rem)]">{s.title}</h2>
                 <p className="mt-4 max-w-[34ch] text-[17px] leading-relaxed text-cream/85">{s.body}</p>
                 {i === steps.length - 1 && (
                   <div className="mt-6 flex flex-wrap gap-3">
@@ -94,34 +96,37 @@ export default function Process() {
           </div>
         </div>
 
-        {/* Recorrido (como el "route rail" de scroll-world) */}
-        <nav aria-label="Etapas" className="absolute right-6 top-1/2 hidden -translate-y-1/2 lg:right-10 lg:block">
-          <div className="relative pl-6">
-            <span className="absolute bottom-2 left-[3px] top-2 w-px bg-cream/15" />
-            <span ref={fill} className="absolute bottom-2 left-[3px] top-2 w-px origin-top bg-gold" style={{ transform: "scaleY(0)" }} />
-            <ul className="space-y-5">
-              {steps.map((s, i) => (
-                <li key={s.label}>
-                  <button
-                    onClick={() => jump(i)}
-                    className={`relative text-left text-sm transition-colors duration-200 ${i === step ? "text-cream" : "text-cream/45 hover:text-cream/80"}`}
-                  >
-                    <span
-                      className={`absolute -left-[26px] top-1/2 h-[9px] w-[9px] -translate-y-1/2 rounded-full border transition-colors duration-200 ${
-                        i <= step ? "border-gold bg-gold" : "border-cream/40 bg-forest"
-                      }`}
-                    />
-                    {s.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {/* Índice de etapas a la derecha (React Bits · OptionWheel): lo mueve el scroll, un clic salta */}
+        <nav
+          aria-label="Etapas"
+          className="absolute right-0 top-1/2 hidden h-[52vh] max-h-[460px] w-[300px] -translate-y-1/2 lg:block xl:right-[max(0px,calc((100vw-80rem)/2))]"
+        >
+          <OptionWheel
+            items={steps.map((s) => s.label)}
+            selected={step}
+            onChange={(i) => jump(i)}
+            textColor="#7F988B"
+            activeColor="#E2A746"
+            side="right"
+            fontSize={1.3}
+            spacing={1.6}
+            curve={1}
+            tilt={11}
+            blur={1}
+            fade={0.22}
+            minOpacity={0.12}
+            smoothing={260}
+            inset={56}
+            draggable={false}
+            captureWheel={false}
+            ariaLabel="Etapas de la preparación"
+            className="ow-olgas"
+          />
         </nav>
 
         {/* Indicador para empezar a bajar */}
         <p
-          className={`absolute left-1/2 top-6 -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-cream/50 transition-opacity duration-300 md:top-auto md:bottom-8 ${step === 0 ? "opacity-100" : "opacity-0"}`}
+          className={`absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-xs uppercase tracking-[0.3em] text-cream/50 transition-opacity duration-300 lg:block ${step === 0 ? "opacity-100" : "opacity-0"}`}
         >
           Desliza para hornearla
         </p>

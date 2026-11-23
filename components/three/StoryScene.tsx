@@ -26,8 +26,8 @@ const CAM: [number, number, number, number, number, number][] = [
   [2.7, 6.0, 4.3, 0, 0, 0],
   [-2.5, 6.2, 4.1, 0, 0, 0],
   [0, 7.0, 3.3, 0, 0, 0],
-  [4.6, 2.9, 5.6, 0, 0.1, 0],
-  [1.7, 4.3, 5.4, 0, 0, 0.2],
+  [5.2, 3.3, 6.3, 0, 0.1, 0],
+  [2.0, 5.0, 6.3, 0, 0, 0.2],
 ];
 
 const RAW = new THREE.Color("#EED8AA");
@@ -108,8 +108,9 @@ function BuildingPizza({ progress }: { progress: MutableRefObject<number> }) {
     // en móvil sube para dejar sitio al texto abajo
     const { width: w, height: h } = state.size;
     const pc = camera as THREE.PerspectiveCamera;
-    if (w / h > 1.1) pc.setViewOffset(w, h, -w * 0.13, 0, w, h);
-    else pc.setViewOffset(w, h, 0, h * 0.17, w, h);
+    // Mismo corte que el diseño: lado a lado desde 1024px, apilado debajo
+    if (w >= 1024 && w / h > 1) pc.setViewOffset(w, h, -w * 0.06, 0, w, h);
+    else pc.setViewOffset(w, h, 0, h * 0.15, w, h);
 
     // Giro lento + medio giro a lo largo del recorrido
     if (root.current) root.current.rotation.y = state.clock.elapsedTime * 0.05 + p * Math.PI;

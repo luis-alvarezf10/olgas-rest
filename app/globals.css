@@ -106,3 +106,40 @@ a {
     opacity: 0;
   }
 }
+
+/* Vapor del hero: sube despacio y se disuelve (la máscara del SVG evita cualquier corte) */
+@keyframes wisp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scaleY(0.92);
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scaleY(1.2);
+  }
+}
+.wisp {
+  animation: wisp 6.5s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wisp {
+    animation: none;
+    opacity: 0.3;
+  }
+}
+
+/* OptionWheel con la tipografía de la marca, sin bloquear el scroll táctil */
+.option-wheel.ow-olgas {
+  touch-action: pan-y;
+  cursor: default;
+}
+.ow-olgas .option-wheel__item,
+.ow-olgas .option-wheel__item--selected {
+  font-family: var(--font-display);
+  font-weight: 400;
+}

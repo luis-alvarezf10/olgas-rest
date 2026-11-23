@@ -5,31 +5,6 @@ import { whatsappLink } from "@/data/menu";
 import { Icon } from "@/components/ui/Bits";
 import { Nav, Star, WhatsAppGlyph } from "@/components/ui/Nav";
 
-/* "PIZZERÍA ARTESANAL" en arco, con el adorno de tomate y albahaca */
-function ArcLabel() {
-  return (
-    <div className="relative w-[min(78vw,330px)]" aria-hidden>
-      <svg viewBox="0 0 330 74" className="w-full">
-        <defs>
-          <path id="arc" d="M18 70 Q165 -18 312 70" />
-        </defs>
-        <text fill="#EFE5D3" fontSize="19" letterSpacing="5.5" fontFamily="var(--font-serif)" fontWeight="500">
-          <textPath href="#arc" startOffset="50%" textAnchor="middle">
-            PIZZERÍA ARTESANAL
-          </textPath>
-        </text>
-      </svg>
-      <Image
-        src="/hero-ornament.webp"
-        alt=""
-        width={181}
-        height={52}
-        className="absolute left-1/2 top-[66%] h-auto w-[44%] -translate-x-1/2"
-      />
-    </div>
-  );
-}
-
 /* Sello "Horno de leña" con borde ondulado */
 function OvenSeal({ className = "" }: { className?: string }) {
   const bumps = Array.from({ length: 22 }, (_, i) => {
@@ -68,14 +43,33 @@ function OvenSeal({ className = "" }: { className?: string }) {
 
 function Steam() {
   return (
-    <svg viewBox="0 0 200 160" className="pointer-events-none absolute right-[14%] top-[-4%] w-[34%]" aria-hidden>
+    // Lienzo alto con espacio de sobra arriba; una máscara degradada desvanece el vapor
+    // antes de llegar al borde, así nunca se ve un corte recto.
+    <svg
+      viewBox="0 0 200 320"
+      className="pointer-events-none absolute left-[52%] top-[-38%] w-[38%] -translate-x-1/2 overflow-visible"
+      aria-hidden
+    >
       <defs>
-        <filter id="soft"><feGaussianBlur stdDeviation="3.5" /></filter>
+        <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" />
+        </filter>
+        <linearGradient id="steam-fade" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.18" stopColor="#fff" stopOpacity="1" />
+          <stop offset="0.6" stopColor="#fff" stopOpacity="0.7" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </linearGradient>
+        <mask id="steam-mask" maskUnits="userSpaceOnUse" x="-60" y="-60" width="320" height="440">
+          <rect x="-60" y="-60" width="320" height="440" fill="url(#steam-fade)" />
+        </mask>
       </defs>
-      <g fill="none" stroke="#EFE5D3" strokeWidth="7" strokeLinecap="round" filter="url(#soft)">
-        <path className="animate-steam" d="M60 150 C40 120 80 100 60 70 C45 48 70 30 62 10" />
-        <path className="animate-steam [animation-delay:2s]" d="M105 150 C88 118 125 98 104 66 C90 44 112 26 106 6" />
-        <path className="animate-steam [animation-delay:4s]" d="M148 150 C132 122 165 104 146 76 C134 58 152 40 146 22" />
+      <g mask="url(#steam-mask)">
+        <g fill="none" stroke="#EFE5D3" strokeWidth="6" strokeLinecap="round" filter="url(#soft)">
+          <path className="wisp" d="M62 310 C42 270 84 240 62 200 C46 170 74 140 60 100 C52 76 66 60 60 40" />
+          <path className="wisp [animation-delay:2.2s]" d="M104 300 C86 262 128 232 106 190 C92 160 118 132 104 92 C96 68 110 52 104 30" />
+          <path className="wisp [animation-delay:4.4s]" d="M146 305 C130 268 166 240 146 202 C134 176 156 150 144 114 C138 94 150 78 146 60" />
+        </g>
       </g>
     </svg>
   );
@@ -83,15 +77,18 @@ function Steam() {
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] flex-col overflow-hidden" aria-label="Inicio">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden" aria-label="Inicio">
+      {/* Fondo: la terraza de Olga's bajo un velo verde de la marca */}
+      <div className="absolute inset-0 -z-10" aria-hidden>
+        <Image src="/hero-terraza.webp" alt="" fill priority sizes="100vw" className="object-cover object-[60%_center]" />
+        <div className="absolute inset-0 bg-forest/75 md:bg-transparent md:bg-[linear-gradient(90deg,rgba(23,57,44,0.86)_0%,rgba(23,57,44,0.72)_42%,rgba(23,57,44,0.5)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-forest" />
+      </div>
       <Nav />
 
       <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-[minmax(0,1fr)] items-center gap-10 px-5 py-10 md:px-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-6 lg:py-4">
         <div className="relative z-10 flex flex-col items-start">
-          <div className="rise">
-            <ArcLabel />
-          </div>
-          <h1 className="rise mt-1" style={{ animationDelay: "60ms" }}>
+          <h1 className="rise">
             <Image
               src="/olgas-logo.webp"
               alt="Olga's"
@@ -139,7 +136,8 @@ export default function Hero() {
           <svg viewBox="0 0 600 560" className="absolute inset-[-16%_-6%_4%_-14%]" preserveAspectRatio="none" aria-hidden>
             <path
               d="M120 470C30 420 10 300 60 200 115 90 250 30 380 50c120 18 210 110 200 230-10 130-120 220-250 230-80 6-150-5-210-40Z"
-              fill="#1F4838"
+              fill="#17392C"
+              opacity="0.55"
             />
           </svg>
           <Steam />
